@@ -6,7 +6,7 @@ project:
     - about.qmd
     - Week*.qmd
     - Course-Introduction.qmd 
-    - CourseRevew.qmd
+    - CourseReview.qmd
 
 website:
   title: "STA314"
