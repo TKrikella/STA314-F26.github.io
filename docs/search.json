@@ -6585,5 +6585,194 @@
     "title": "Introduction to Large Language Models",
     "section": "Ethical Considerations: The Data Itself",
     "text": "Ethical Considerations: The Data Itself\nTraining Data and Consent\n\nWhere does the training data come from?\nDid the individuals who produced these data consent to their use?\nWho owns the content used to train these models?\n\n\nPrivacy\n\nWhat happens when users provide sensitive or confidential information to an AI system?\nCan a model memorize and reproduce information from its training data?\n\n\n\nTransparency and Accountability\n\nCan we explain why a model generated a particular response?\nWho is responsible when an AI-generated decision causes harm?"
+  },
+  {
+    "objectID": "CourseReview.html#the-machine-learning-workflow",
+    "href": "CourseReview.html#the-machine-learning-workflow",
+    "title": "Course Review",
+    "section": "The Machine Learning Workflow",
+    "text": "The Machine Learning Workflow\n\n\n  \n    1\n    Define the objective\n    What are we trying to learn or predict?\n  \n\n  \n    2\n    Understand and prepare the data\n    What are the characteristics of our data?\n  \n\n  \n    3\n    Identify candidate models\n    Which methods are appropriate?\n  \n\n  \n    4\n    Train and tune the models\n    How do we estimate parameters and tune hyperparameters?\n  \n\n  \n    5\n    Compare and select a model\n    Which model best meets our objectives?\n  \n\n  \n    6\n    Evaluate the final model\n    How well does our selected model generalize?\n  \n\n  \n    Revisit candidate models"
+  },
+  {
+    "objectID": "CourseReview.html#define-the-objective",
+    "href": "CourseReview.html#define-the-objective",
+    "title": "Course Review",
+    "section": "Define the Objective",
+    "text": "Define the Objective\n1. Objective2. Data3. Candidate models4. Training & tuning5. Selection6. EvaluationWhat are we trying to learn?Supervised learningRegressionPredict a quantitative response.ClassificationPredict a categorical response.Unsupervised learningDimension reductionRepresent observations using fewer, low dimensional features.ClusteringIdentify groups of similar observations."
+  },
+  {
+    "objectID": "CourseReview.html#define-the-objective-1",
+    "href": "CourseReview.html#define-the-objective-1",
+    "title": "Course Review",
+    "section": "Define the Objective",
+    "text": "Define the Objective\n1. Objective2. Data3. Candidate models4. Training & tuning5. Selection6. EvaluationPredictionHow accurately can we predict new observations?Prioritize out-of-sample performance.InterpretationHow is the response associated with predictors?Prioritize meaningful, interpretable relationships.Discuss: Would you choose the same model for both objectives?"
+  },
+  {
+    "objectID": "CourseReview.html#understand-and-prepare-the-data",
+    "href": "CourseReview.html#understand-and-prepare-the-data",
+    "title": "Course Review",
+    "section": "Understand and Prepare the Data",
+    "text": "Understand and Prepare the Data\n\n\n  \n    1. Objective\n    2. Data\n    3. Candidate models\n    4. Training & tuning\n    5. Selection\n    6. Evaluation\n  \n\n  \n\n    \n      Sample size and dimension\n      How large is p relative to n?\n    \n\n    \n      Correlated predictors\n      Unstable coefficients → consider regularization.\n    \n\n    \n      Different feature scales\n      Consider standardizing.\n    \n\n    \n      Nonlinearity and interactions\n      Consider flexible functional forms.\n    \n\n    \n      Sparsity\n      Are only a few predictors believed to be informative?\n    \n\n    \n      Class imbalance\n      This may affect training and the choice of evaluation metric."
+  },
+  {
+    "objectID": "CourseReview.html#understand-and-prepare-the-data-1",
+    "href": "CourseReview.html#understand-and-prepare-the-data-1",
+    "title": "Course Review",
+    "section": "Understand and Prepare the Data",
+    "text": "Understand and Prepare the Data\n1. Objective2. Data3. Candidate models4. Training & tuning5. Selection6. EvaluationAvailable dataTraining dataExplore and preprocessFit transformations on training data.Train, tune and selectRepeat preprocessing within validation folds.RefitFit the selected pipeline on all training data.Held-out test dataSet asideDo not use for model or hyperparameter selection.Final evaluationApply the fitted pipeline to estimate generalization.This split is for supervised prediction. Unsupervised exploration has different objectives."
+  },
+  {
+    "objectID": "CourseReview.html#identify-candidate-models-regression",
+    "href": "CourseReview.html#identify-candidate-models-regression",
+    "title": "Course Review",
+    "section": "Identify Candidate Models: Regression",
+    "text": "Identify Candidate Models: Regression\n1. Objective2. Data3. Candidate models4. Training & tuning5. Selection6. EvaluationContinuous responseLinear structureOLSInterpretable baseline.Ridge / LASSORegularize or select predictors.Nonlinear or local structurePolynomial / step / splinesChoose a suitable basis.k-NN / local linearExploit local similarity.Complex interactionsTrees / ensemblesFlexible partitioning.Neural networksFlexible learned representations."
+  },
+  {
+    "objectID": "CourseReview.html#identify-candidate-models-regression-1",
+    "href": "CourseReview.html#identify-candidate-models-regression-1",
+    "title": "Course Review",
+    "section": "Identify Candidate Models: Regression",
+    "text": "Identify Candidate Models: Regression\n\n\n  \n    1. Objective\n    2. Data\n    3. Candidate models\n    4. Training & tuning\n    5. Selection\n    6. Evaluation\n  \n\n  \n\n    \n      OLS\n      \n        Consider: Approximately linear relationship;\n        relatively few predictors\n        Advantage: Simple, interpretable\n        Limitation: Sensitive to multicollinearity;\n        no unique coefficient estimates when p &gt; n;\n        limited flexibility\n        Tune: None\n      \n    \n\n    \n      Ridge\n      \n        Consider: Approximately linear relationship;\n        many and/or highly correlated predictors\n        Advantage: Stabilizes coefficient estimates;\n        accommodates p &gt; n\n        Limitation: Introduces shrinkage bias;\n        does not perform feature selection\n        Tune: λ (penalty strength)\n      \n    \n\n    \n      LASSO\n      \n        Consider: Approximately linear relationship;\n        suspected sparsity or interest in feature selection\n        Advantage: Performs feature selection;\n        accommodates p &gt; n\n        Limitation: Introduces shrinkage bias;\n        potentially unstable selection of correlated predictors\n        Tune: λ (penalty strength)\n      \n    \n\n  \n\n  \n    Regularization introduces shrinkage bias in exchange\n    for potentially lower variance."
+  },
+  {
+    "objectID": "CourseReview.html#identify-candidate-models-regression-2",
+    "href": "CourseReview.html#identify-candidate-models-regression-2",
+    "title": "Course Review",
+    "section": "Identify Candidate Models: Regression",
+    "text": "Identify Candidate Models: Regression\n\n\n  \n    1. Objective\n    2. Data\n    3. Candidate models\n    4. Training & tuning\n    5. Selection\n    6. Evaluation\n  \n\n  \n\n    \n      Regression splines\n      \n        Consider: Smooth nonlinear relationships\n        Advantage: Smooth fit with local flexibility\n        Limitation: Choice of knots;\n        potentially unstable behaviour near boundaries\n        Tune: Number and location of knots, degree\n        Natural cubic splines: Impose linearity beyond\n        the boundary knots to reduce boundary instability.\n      \n    \n\n    \n      k-NN regression\n      \n        Consider: Nearby observations have similar\n        responses; low-dimensional data\n        Advantage: No specified\n        functional form; simple to implement\n        Limitation: Sensitive to\n        feature scales; curse of dimensionality\n        Tune: k (number of neighbours)\n      \n    \n\n    \n      Local linear regression\n      \n        Consider: Smooth nonlinear relationships\n        with varying local trends\n        Advantage: Flexible fit;\n        reduces boundary bias compared with local constant regression\n        Limitation: Curse of\n        dimensionality; computational cost\n        Tune: Bandwidth\n      \n    \n\n  \n\n  \n    Splines introduce flexibility through basis expansions,\n    while k-NN and local linear regression make predictions\n    using neighbouring observations."
+  },
+  {
+    "objectID": "CourseReview.html#identify-candidate-models-regression-3",
+    "href": "CourseReview.html#identify-candidate-models-regression-3",
+    "title": "Course Review",
+    "section": "Identify Candidate Models: Regression",
+    "text": "Identify Candidate Models: Regression\n\n\n  \n    1. Objective\n    2. Data\n    3. Candidate models\n    4. Training & tuning\n    5. Selection\n    6. Evaluation\n  \n\n  \n\n    \n      Pruned regression tree\n      \n        Consider: Nonlinear relationships;\n        interpretability is important\n        Advantage: Automatically captures\n        interactions; easy to visualize when small\n        Limitation: Potentially high variance;\n        observations in the same terminal node receive\n        the same prediction\n        Tune: Pruning parameter, tree depth\n      \n    \n\n    \n      Bagging / Random forest\n      \n        Consider: Nonlinear relationships; predictive performance is important\n        Advantage: Averages multiple trees\n        to reduce variance; RF further reduces correlation\n        between trees\n        Limitation: Less interpretable\n        than a single tree; limited extrapolation\n        Tune: Number of trees, number of candidate\n        predictors per split (RF)\n      \n    \n\n    \n      Boosting\n      \n        Consider: Nonlinear relationships;\n        predictive performance is important\n        Advantage: Sequentially fits trees\n        to correct previous prediction errors\n        Limitation: Less interpretable;\n        can overfit if not appropriately tuned\n        Tune: Number of trees, learning rate, tree depth\n      \n    \n\n    \n      Neural network\n      \n        Consider: Complex nonlinear relationships; predictive performance is important; large sample size\n        Advantage: Highly flexible;\n        learns complex relationships\n        Limitation: Less interpretable;\n        computationally expensive; nonconvex optimization\n        Tune: Architecture, learning rate, regularization"
+  },
+  {
+    "objectID": "CourseReview.html#note-how-tree-ensembles-improve-on-a-single-tree",
+    "href": "CourseReview.html#note-how-tree-ensembles-improve-on-a-single-tree",
+    "title": "Course Review",
+    "section": "Note: How Tree Ensembles Improve on a Single Tree",
+    "text": "Note: How Tree Ensembles Improve on a Single Tree\n1. Objective2. Data3. Candidate models4. Training & tuning5. Selection6. EvaluationRegression tree: flexible rules, potentially high variancePruneSingle treeControl complexity while retaining interpretability.AverageBaggingBootstrap trees to reduce variance.Random forestRandom candidate features at splits reduce tree correlation.Improve sequentiallyBoostingFit successive trees to improve the current predictor."
+  },
+  {
+    "objectID": "CourseReview.html#identify-candidate-models-classification",
+    "href": "CourseReview.html#identify-candidate-models-classification",
+    "title": "Course Review",
+    "section": "Identify Candidate Models: Classification",
+    "text": "Identify Candidate Models: Classification\n\n\n  \n    1. Objective\n    2. Data\n    3. Candidate models\n    4. Training & tuning\n    5. Selection\n    6. Evaluation\n  \n\n  Categorical response\n\n  \n\n    \n      Logistic regression\n      Directly models posterior class probabilities.\n    \n\n    \n      LDA / QDA / Naive Bayes\n      Models class-conditional distributions and\n      applies Bayes' theorem.\n    \n\n    \n      k-NN\n      Classifies observations based on\n      neighbouring observations.\n    \n\n    \n      SVM\n      Constructs a large-margin decision boundary.\n    \n\n    \n      Trees / ensembles\n      Partitions the feature space into regions.\n    \n\n    \n      Neural networks\n      Learns complex nonlinear relationships between\n      predictors and class probabilities."
+  },
+  {
+    "objectID": "CourseReview.html#identify-candidate-models-classification-1",
+    "href": "CourseReview.html#identify-candidate-models-classification-1",
+    "title": "Course Review",
+    "section": "Identify Candidate Models: Classification",
+    "text": "Identify Candidate Models: Classification\n\n\n  \n    1. Objective\n    2. Data\n    3. Candidate models\n    4. Training & tuning\n    5. Selection\n    6. Evaluation\n  \n\n  \n\n    \n      Logistic regression (binary / multiclass)\n      \n        Consider: Approximately linear log-odds; interpretation of predictor effects is important\n        Advantage: Interpretable coefficients;\n        no class-conditional distribution assumptions\n        Limitation: Linear decision\n        boundaries; no finite MLE under complete separation\n        Tune: None in basic model\n      \n    \n\n    \n      LDA\n      \n        Consider: Approximately Gaussian class-conditional\n        distributions; common covariance\n        Advantage: Fewer parameters than QDA;\n        pooled covariance estimate\n        Limitation: Linear decision\n        boundaries; common covariance assumption\n        Tune: None in basic model\n      \n    \n\n    \n      QDA\n      \n        Consider: Approximately Gaussian class-conditional\n        distributions; unequal covariances\n        Advantage: Allows quadratic\n        decision boundaries\n        Limitation: More parameters;\n        Must estimate a separate covariance matrix for each class; estimates may be unstable\nwhen sample sizes within classes are small\n        Tune: None in basic model\n      \n    \n\n    \n      Naive Bayes\n      \n        Consider: Conditional independence of\n        predictors given class is plausible; many predictors relative to the sample size\n        Advantage: Simplifies estimation (fewer parameters than QDA);\n        useful in high dimensions\n        Limitation: Conditional\n        independence assumption may be unrealistic\n        Tune: None in basic model"
+  },
+  {
+    "objectID": "CourseReview.html#identify-candidate-models-classification-2",
+    "href": "CourseReview.html#identify-candidate-models-classification-2",
+    "title": "Course Review",
+    "section": "Identify Candidate Models: Classification",
+    "text": "Identify Candidate Models: Classification\n\n\n  \n    1. Objective\n    2. Data\n    3. Candidate models\n    4. Training & tuning\n    5. Selection\n    6. Evaluation\n  \n\n  \n\n    \n      k-NN\n      \n        Consider: Nearby observations tend to belong\n        to the same class; low-dimensional data\n        Advantage: No specified functional\n        form; flexible decision boundaries\n        Limitation: Sensitive to feature\n        scales; curse of dimensionality\n        Tune: k (number of neighbours)\n      \n    \n\n    \n      Linear SVM\n      \n        Consider: Approximately linear decision boundary;\n        class prediction is the primary objective\n        Advantage: Maximizes the margin;\n        can handle overlapping classes using a soft margin\n        Limitation: Linear decision\n        boundary; no direct posterior probability estimates\n        Tune: C (soft-margin cost parameter)\n      \n    \n\n    \n      Kernel SVM\n      \n        Consider: Nonlinear decision boundary;\n        class prediction is the primary objective\n        Advantage: Captures complex\n        nonlinear decision boundaries\n        Limitation: Sensitive to feature\n        scales and tuning; less interpretable\n        Tune: C, kernel choice and kernel parameters\n      \n    \n\n  \n\n  \n    Consider these methods when classification performance\n    is more important than interpreting individual predictor\n    effects, or when we wish to avoid specifying probability\n    models. k-NN and nonlinear kernel SVMs also allow for more\n    flexible decision boundaries."
+  },
+  {
+    "objectID": "CourseReview.html#identify-candidate-models-classification-3",
+    "href": "CourseReview.html#identify-candidate-models-classification-3",
+    "title": "Course Review",
+    "section": "Identify Candidate Models: Classification",
+    "text": "Identify Candidate Models: Classification\n\n\n  \n    1. Objective\n    2. Data\n    3. Candidate models\n    4. Training & tuning\n    5. Selection\n    6. Evaluation\n  \n\n  \n\n    \n      Pruned classification tree\n      \n        Consider: Nonlinear decision boundaries;\n        interpretability is important\n        Advantage: Automatically captures\n        interactions; easy to visualize when small\n        Limitation: Potentially high variance;\n        observations in the same terminal node receive\n        the same class prediction\n        Tune: Pruning parameter, tree depth\n      \n    \n\n    \n      Bagging / Random forest\n      \n        Consider: Nonlinear decision boundaries;\n        predictive performance is more important\n        than interpretability\n        Advantage: Reduces variance by\n        combining trees; RF further reduces correlation\n        between trees\n        Limitation: Less interpretable\n        than a single tree; can still overfit\n        Tune: Number of trees, number of candidate\n        predictors per split (RF)\n      \n    \n\n    \n      Boosting\n      \n        Consider: Nonlinear decision boundaries;\n        predictive performance is more important\n        than interpretability\n        Advantage: Combines simple trees\n        sequentially to improve the fit; can reduce bias\n        Limitation: Less interpretable;\n        sensitive to tuning; may overfit with too many iterations\n        Tune: Number of trees, learning rate, tree depth\n      \n    \n\n    \n      Neural network\n      \n        Consider: Complex nonlinear decision boundaries\n        and interactions; sufficient training data\n        Advantage: Learns complex nonlinear\n        relationships between predictors and class probabilities\n        Limitation: Less interpretable;\n        computationally expensive; nonconvex optimization\n        Tune: Architecture, learning rate, regularization\n      \n    \n\n  \n\n  \n    These methods can automatically capture nonlinear decision\n    boundaries and interactions without specifying them in\n    advance, often at the expense of interpretability."
+  },
+  {
+    "objectID": "CourseReview.html#identify-candidate-models-unsupervised-learning",
+    "href": "CourseReview.html#identify-candidate-models-unsupervised-learning",
+    "title": "Course Review",
+    "section": "Identify Candidate Models: Unsupervised learning",
+    "text": "Identify Candidate Models: Unsupervised learning\n1. Objective2. Data3. Candidate models4. Training & tuning5. Selection6. EvaluationPCAConsider: Reduce dimension / visualizeAdvantage: Retains maximal variance for linear projectionsLimitation: Scaling; variance need not imply predictive relevanceTune: Number of PCsK-meansConsider: Find compact groupsAdvantage: Simple cluster summariesLimitation: Scaling, initialization, outliersTune: Number of clusters KPCA can precede K-means or supervised models."
+  },
+  {
+    "objectID": "CourseReview.html#break-course-evaluations",
+    "href": "CourseReview.html#break-course-evaluations",
+    "title": "Course Review",
+    "section": "BREAK: Course Evaluations!",
+    "text": "BREAK: Course Evaluations!\nWe are going to take a 5-minute break to give you an opportunity to complete your course evaluation!\nYour feedback is incredibly valuable to both me and the department. I would love to hear your thoughts on:\n\nWhat you enjoyed or found helpful in this course.\nWhat you think could be improved.\nMy teaching and your overall learning experience.\nAny other suggestions or feedback you have!\n\nThe more responses we receive, the better we can understand the experiences of students in this course. I strongly encourage everyone to participate!\n\n\nComplete your course evaluation here"
+  },
+  {
+    "objectID": "CourseReview.html#training-tuning",
+    "href": "CourseReview.html#training-tuning",
+    "title": "Course Review",
+    "section": "Training & Tuning",
+    "text": "Training & Tuning\n1. Objective2. Data3. Candidate models4. Training & tuning5. Selection6. EvaluationParameters: estimated during fittingRegression coefficientsNeural network weights and biasesCluster centroidsHyperparameters: chosen by the analystPenalty strength λNumber of neighbours kTree complexityNetwork architectureTraining estimates parameters; tuning compares configurations."
+  },
+  {
+    "objectID": "CourseReview.html#training-tuning-1",
+    "href": "CourseReview.html#training-tuning-1",
+    "title": "Course Review",
+    "section": "Training & Tuning",
+    "text": "Training & Tuning\n1. Objective2. Data3. Candidate models4. Training & tuning5. Selection6. EvaluationRegularizationLarger λ → less flexibleSmaller λ → more flexibleNeighbourhood methodsLarger k / bandwidth → smootherSmaller k / bandwidth → more localBasis expansionsFewer knots / lower degree → less flexibleMore knots / higher degree → more flexibleTrees and SVMMore pruning / smaller C → more constrainedLess pruning / larger C → less constrainedBoosting and neural networksMore iterations / hidden units can increase flexibilityBagging / random forestsMore trees mainly stabilize the ensemble.Typical tendencies, holding other settings fixed."
+  },
+  {
+    "objectID": "CourseReview.html#note-the-biasvariance-trade-off",
+    "href": "CourseReview.html#note-the-biasvariance-trade-off",
+    "title": "Course Review",
+    "section": "Note: The Bias–Variance Trade-Off",
+    "text": "Note: The Bias–Variance Trade-Off\n1. Objective2. Data3. Candidate models4. Training & tuning5. Selection6. EvaluationToo little flexibilityHigh biasOften low varianceUnderfittingIntermediate flexibilityBalance bias and variancePotentially good generalizationToo much flexibilityOften lower biasPotentially high varianceOverfitting"
+  },
+  {
+    "objectID": "CourseReview.html#model-selection-feature-selection",
+    "href": "CourseReview.html#model-selection-feature-selection",
+    "title": "Course Review",
+    "section": "Model Selection: Feature Selection",
+    "text": "Model Selection: Feature Selection\n\n\n  \n    1. Objective\n    2. Data\n    3. Candidate models\n    4. Training & tuning\n    5. Selection\n    6. Evaluation\n  \n\n  Which predictors should we include?\n\n  \n\n    \n      Best subset selection\n      \n        Consider all possible subsets of predictors.\n        Advantage: Finds the best-fitting\n        subset for each model size\n        Limitation: Computationally expensive\n        as the number of predictors increases\n      \n    \n\n    \n      Forward stepwise selection\n      \n        Start with no predictors and add one at a time.\n        Advantage: Computationally cheaper\n        than best subset selection\n        Limitation: Greedy search;\n        may miss the optimal subset\n      \n    \n\n    \n      Backward stepwise selection\n      \n        Start with all predictors and remove one at a time.\n        Advantage: Computationally cheaper\n        than best subset selection\n        Limitation: Greedy search;\n        the full model must be estimable\n      \n    \n\n    \n      LASSO\n      \n        Shrink some coefficients to exactly zero.\n        Advantage: Simultaneous\n        regularization and feature selection\n        Limitation: Potentially unstable\n        selection of correlated predictors"
+  },
+  {
+    "objectID": "CourseReview.html#model-selection-comparing-candidate-models",
+    "href": "CourseReview.html#model-selection-comparing-candidate-models",
+    "title": "Course Review",
+    "section": "Model Selection: Comparing Candidate Models",
+    "text": "Model Selection: Comparing Candidate Models\n\n\n  \n    1. Objective\n    2. Data\n    3. Candidate models\n    4. Training & tuning\n    5. Selection\n    6. Evaluation\n  \n\n  How do we compare candidate models?\n\n  \n\n    \n      Linear regression criteria\n\n      \n        Adjusted R² ↑\n        Adjusts goodness of fit for the number\n        of predictors.\n      \n\n      \n        Mallows' Cp ↓\n        Accounts for model complexity when\n        estimating prediction error.\n      \n    \n\n    \n      Likelihood-based criteria\n\n      \n        AIC ↓\n        Balances likelihood and model complexity.\n      \n\n      \n        BIC ↓\n        Typically penalizes model complexity more\n        strongly than AIC.\n      \n    \n\n    \n      Validation methods\n\n      \n        Validation set approach\n        Estimate prediction error using a separate\n        validation set.\n      \n\n      \n        Cross-validation\n        Estimate out-of-sample prediction error\n        across multiple training and validation splits."
+  },
+  {
+    "objectID": "CourseReview.html#evaluate-the-final-model",
+    "href": "CourseReview.html#evaluate-the-final-model",
+    "title": "Course Review",
+    "section": "Evaluate the final model",
+    "text": "Evaluate the final model\n1. Objective2. Data3. Candidate models4. Training & tuning5. Selection6. EvaluationRegressionTest MSE / RMSETest R²ClassificationTest error / accuracyConfusion matrix and class-specific performanceGini impurity and entropy are used for tree splitting; they are not the same as test classification error."
+  },
+  {
+    "objectID": "CourseReview.html#activity-1-predicting-house-prices",
+    "href": "CourseReview.html#activity-1-predicting-house-prices",
+    "title": "Course Review",
+    "section": "Activity 1: Predicting House Prices",
+    "text": "Activity 1: Predicting House Prices\nA real estate company has collected data on 2,000 houses, including 30 predictors such as square footage, age, location, number of bedrooms and lot size. Some predictors are highly correlated, and exploratory analysis suggests that some relationships with house price are nonlinear.\n\nThe company wants to accurately predict the selling price of new listings but would also like to understand which features contribute to higher house prices.\n\n\nDiscuss your thoughts on the following questions with the people around you:\n\nWhich three models would you consider fitting? Why?\nHow would you compare the candidate models?"
+  },
+  {
+    "objectID": "CourseReview.html#activity-2-classifying-patients",
+    "href": "CourseReview.html#activity-2-classifying-patients",
+    "title": "Course Review",
+    "section": "Activity 2: Classifying Patients",
+    "text": "Activity 2: Classifying Patients\nResearchers collect data on 400 patients, including 15 measurements, to predict whether a patient has a particular medical condition. Approximately 10% of patients have the condition.\n\nSome predictors appear approximately normally distributed within each class, but the researchers are unsure whether the covariance matrices are equal. They also suspect that some relationships may be nonlinear.\n\n\nDiscuss your thoughts on the following questions with the people around you:\n\nWhich classifiers would you consider? Why?\nAre there any models that you would be hesitant to fit?\nHow would you compare predictive performance?"
+  },
+  {
+    "objectID": "CourseReview.html#activity-3-flexibility",
+    "href": "CourseReview.html#activity-3-flexibility",
+    "title": "Course Review",
+    "section": "Activity 3: Flexibility",
+    "text": "Activity 3: Flexibility\nA researcher fits four regression models to the same dataset. All relevant hyperparameters have been selected using five-fold cross-validation.\n\n\n\nModel\nTraining MSE\nCV MSE\n\n\n\n\nOLS\n24.5\n26.8\n\n\nRidge\n25.2\n25.9\n\n\nRandom forest\n8.4\n25.5\n\n\nNeural network\n3.1\n25.4\n\n\n\n\n\nDiscuss your thoughts on the following questions with the people around you:\n\nWhich model here is the most flexible? Least flexible?\nWhich model would you select? Why?\nWhat can we learn from the differences between the training and cross validation errors?"
+  },
+  {
+    "objectID": "CourseReview.html#activity-4-discovering-structure-in-customer-data",
+    "href": "CourseReview.html#activity-4-discovering-structure-in-customer-data",
+    "title": "Course Review",
+    "section": "Activity 4: Discovering Structure in Customer Data",
+    "text": "Activity 4: Discovering Structure in Customer Data\nA company collects 50 measurements on 5,000 customers, describing their purchasing habits. Many of the measurements are highly correlated and are measured on different scales.\n\nThe company suspects that there are different types of customers but does not know how many groups exist.\n\n\nDiscuss your thoughts on the following questions with the people around you:\n\nWould you apply PCA, K-Means clustering, or both? Why?\nHow would you select the number of principal components/clusters?\nHow would you determine whether the clusters are meaningful?"
+  },
+  {
+    "objectID": "CourseReview.html#final-thoughts",
+    "href": "CourseReview.html#final-thoughts",
+    "title": "Course Review",
+    "section": "Final Thoughts",
+    "text": "Final Thoughts\nMachine learning is not about memorizing a collection of algorithms or finding the most sophisticated model.\nIt is about learning to:\n\nAsk meaningful questions.\nUnderstand the data in front of you.\nRecognize the assumptions and limitations of your methods.\nMake informed decisions and justify your choices.\n\n\n\n\n“All models are wrong, but some are useful.” - George Box\n\n\nIf there is one thing you take away from this course, I hope it is not just how to fit a model, but why you would choose to fit it in the first place."
   }
 ]
